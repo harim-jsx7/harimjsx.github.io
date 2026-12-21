@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alessandro Bringas — Ingeniería de software y diseño UI/UX</title>
+<meta name="description" content="Soy Alessandro Harim Bringas Garcia. Diseño y desarrollo sitios web, tiendas online, ERP y CRM. Conoce Rimaq, GTC Perú y mis dos proyectos para Negamax.">
+<meta name="theme-color" content="#101110">
+<link rel="icon" href="assets/ab.svg">
+<link rel="stylesheet" href="assets/font.css">
+<link rel="stylesheet" href="styles.css">
+<script src="main.js" defer></script>
+</head>
+<body id="inicio">
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 16h6v-6M4 14v6h6m4-16h6v6"/></symbol>
+<symbol id="closeIcon" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+<symbol id="copyIcon" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16V5q0-2 2-2h10"/></symbol>
+</svg>
+<a href="#contenido" class="skip">Ir al contenido</a>
+<header class="wrap">
+<a class="logo" href="#inicio" aria-label="Alessandro Bringas, inicio"><img src="assets/ab.svg" alt="" width="94" height="52"></a>
+<button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menú de navegación"><svg viewBox="0 0 24 24" class="icon"><path d="M2 8h20M2 16h20"/></svg></button>
+<nav id="nav" aria-label="Principal"><a href="#proyectos">Proyectos</a><a href="#servicios">Servicios</a><a href="#sobre-mi">Sobre mí</a></nav>
+<a class="btn" href="#contacto">Hablemos <svg class="icon " aria-hidden="true"><use href="#out"/></svg></a>
+</header>
+<main id="contenido" class="wrap">
+<section class="hero" aria-label="Presentación">
+<h1>Alessandro <span>Bringas<i aria-hidden="true"></i></span></h1>
+<div class="showcase">
+<div class="intro">
+<h2>Ingeniero de software</h2>
+<p>Diseño y desarrollo sitios web, tiendas online y sistemas ERP y CRM a medida.</p>
+<div class="picker" role="group" aria-label="Elegir proyecto">
+<a href="#rimaq" data-index="0" class="selected"><svg class="icon " aria-hidden="true"><use href="#arrow"/></svg><strong>Rimaq</strong><span>Tienda online</span></a>
+<a href="#negamax" data-index="1" ><svg class="icon " aria-hidden="true"><use href="#arrow"/></svg><strong>NEGAMAX</strong><span class="erp-type">ERP</span></a>
+<a href="#gtc" data-index="2" ><svg class="icon " aria-hidden="true"><use href="#arrow"/></svg><strong>GTC Perú</strong><span>CRM</span></a>
+<a href="#laboratorio" data-index="3"><svg class="icon " aria-hidden="true"><use href="#arrow"/></svg><strong>Negamax Lab</strong><span>Web</span></a>
+</div>
+</div>
+<div class="featured">
+<div class="stage" aria-label="Vista previa" role="group">
+<a href="#rimaq" class="selected"><img width="1440" height="900" src="assets/rimaq.jpg" alt="Ver el caso de Rimaq" fetchpriority="high"></a>
+<a href="#negamax" inert><img width="1440" height="900" src="assets/negamax.jpg" alt="Ver el caso de NEGAMAX ERP" fetchpriority="low"></a>
+<a href="#gtc" inert><img width="1440" height="900" src="assets/gtc.jpg" alt="Ver el caso de GTC Perú" fetchpriority="low"></a>
+<a href="#laboratorio" inert><img width="1440" height="900" src="assets/laboratorio.jpg" alt="Ver el caso de Laboratorio Negamax" fetchpriority="low"></a>
+</div>
+<div class="caption"><a class="case-link" href="#rimaq" aria-live="polite"><span>Ver caso de Rimaq</span> <svg class="icon " aria-hidden="true"><use href="#out"/></svg></a>
+<div class="controls"><button class="round prev" aria-label="Proyecto anterior"><svg class="icon left" aria-hidden="true"><use href="#arrow"/></svg></button><button class="round next" aria-label="Proyecto siguiente"><svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></button></div></div>
+</div>
+</div>
+</section>
+<section id="proyectos" class="block">
+<h2>Proyectos</h2>
+<article id="rimaq">
+<div class="project-text">
+<h3>Rimaq</h3>
+<p class="lead">Una tienda de ropa urbana que se puede recorrer como una campaña de moda o consultar como un catálogo.</p>
+<dl>
+<dt>El problema</dt><dd>Rimaq quería contar la historia de cada colección. Quien llega buscando un polo, en cambio, quiere ver los modelos disponibles cuanto antes.</dd>
+<dt>La solución</dt><dd>Diseñé dos caminos de compra. Desde la portada se entra a la colección por capítulos. Desde el menú se puede saltar a una categoría y elegir la prenda.</dd>
+<dt>Mi rol</dt><dd>Me encargué de la dirección visual de la web, el diseño responsive y el desarrollo de la tienda, incluidas las animaciones y el panel para publicar prendas.</dd>
+<dt>Tecnologías</dt><dd>React, React Router, Tailwind CSS, GSAP y Firebase.</dd>
+</dl>
+<a class="external" target="_blank" rel="noopener noreferrer" href="https://rimaq-ff00c.web.app/">Visitar la tienda <svg class="icon " aria-hidden="true"><use href="#out"/></svg></a>
+
+</div>
+<div class="gallery">
+<a class="screen" href="assets/tienda.jpg" aria-label="Ampliar captura de Rimaq">
+<img width="1440" height="900" loading="lazy" src="assets/tienda.jpg" alt="Colección por capítulos de Rimaq">
+<span class="round"><svg class="icon " aria-hidden="true"><use href="#expand"/></svg></span>
+</a>
+<div class="caption">
+<strong aria-live="polite">Colección por capítulos</strong>
+<div class="controls"><button class="round prev" aria-label="Captura anterior de Rimaq"><svg class="icon left" aria-hidden="true"><use href="#arrow"/></svg></button><button class="round next" aria-label="Siguiente captura de Rimaq"><svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></button></div>
+</div>
+<p class="explain">Cada capítulo tiene una imagen propia y un acceso directo a sus prendas. El menú mantiene las categorías a mano.</p>
+
+<ul hidden><li data-image="rimaq" data-title="Portada de campaña">Usé la fotografía a pantalla completa para presentar la colección y dejé una acción principal junto al titular.</li><li data-image="tienda" data-title="Colección por capítulos">Cada capítulo tiene una imagen propia y un acceso directo a sus prendas. El menú mantiene las categorías a mano.</li><li data-image="marca" data-title="Historia de la marca">Reservé una página para la historia de Rimaq. La escala de la tipografía y la paleta conectan el relato con la tienda.</li></ul>
+</div>
+</article>
+<article id="negamax">
+<div class="project-text">
+<h3>NEGAMAX ERP</h3>
+<p class="lead">Un ERP para gestionar materias primas, productos terminados y despachos en un laboratorio veterinario.</p>
+<dl>
+<dt>El problema</dt><dd>Una cifra de stock no basta para preparar un despacho. El equipo necesita distinguir los lotes, saber qué está por vencer y calcular cuántas cajas completas puede armar.</dd>
+<dt>La solución</dt><dd>Reuní las alertas en un panel y conecté el inventario de productos terminados con una calculadora de cajas. El equipo puede pasar del aviso al detalle de cada presentación.</dd>
+<dt>Mi rol</dt><dd>Diseñé las pantallas y desarrollé el ERP completo, desde el registro de ingresos hasta la exportación de inventarios a Excel.</dd>
+<dt>Tecnologías</dt><dd>React, Tailwind CSS, Firebase, Recharts y ExcelJS.</dd>
+</dl>
+<a class="external" target="_blank" rel="noopener noreferrer" href="https://negamax-inventory.web.app/">Abrir NEGAMAX <svg class="icon " aria-hidden="true"><use href="#out"/></svg></a>
+<small>El sistema requiere una cuenta.</small>
+</div>
+<div class="gallery">
+<a class="screen" href="assets/inventario.jpg" aria-label="Ampliar captura de NEGAMAX ERP">
+<img width="1440" height="900" loading="lazy" src="assets/inventario.jpg" alt="Inventario por lote de NEGAMAX ERP">
+<span class="round"><svg class="icon " aria-hidden="true"><use href="#expand"/></svg></span>
+</a>
+<div class="caption">
+<strong aria-live="polite">Inventario por lote</strong>
+<div class="controls"><button class="round prev" aria-label="Captura anterior de NEGAMAX ERP"><svg class="icon left" aria-hidden="true"><use href="#arrow"/></svg></button><button class="round next" aria-label="Siguiente captura de NEGAMAX ERP"><svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></button></div>
+</div>
+<p class="explain">Mostré el lote anterior y el actual en la misma fila. La búsqueda admite código, nombre o lote.</p>
+<small>Capturas de la aplicación con datos de ejemplo.</small>
+<ul hidden><li data-image="negamax" data-title="Panel de control">Separé las alertas de stock y caducidad del gráfico de movimientos para que el equipo sepa qué revisar primero.</li><li data-image="inventario" data-title="Inventario por lote">Mostré el lote anterior y el actual en la misma fila. La búsqueda admite código, nombre o lote.</li><li data-image="cajas" data-title="Cálculo de cajas">Con 476 unidades y 12 por caja, el sistema calcula 39 cajas completas y 8 unidades sueltas. El usuario puede comprobarlo antes de guardar.</li></ul>
+</div>
+</article>
+<article id="gtc">
+<div class="project-text">
+<h3>GTC Perú</h3>
+<p class="lead">Un CRM para que el equipo comercial pase de la última conversación con un cliente a una cotización.</p>
+<dl>
+<dt>El problema</dt><dd>Antes de cotizar, un vendedor necesita identificar al contacto correcto, revisar qué se acordó y recuperar los datos de la empresa.</dd>
+<dt>La solución</dt><dd>Organicé el directorio por estado y ejecutivo. Desde la ficha lateral se puede registrar una nota o crear una cotización con los datos de la cuenta.</dd>
+<dt>Mi rol</dt><dd>Diseñé y desarrollé el CRM y su integración con catálogo, inventario y cotizaciones. Implementé la importación desde Excel y la generación de documentos PDF.</dd>
+<dt>Tecnologías</dt><dd>React, Tailwind CSS, Firebase, ExcelJS y jsPDF.</dd>
+</dl>
+<a class="external" target="_blank" rel="noopener noreferrer" href="https://gtc-peru.web.app/erp/productos">Abrir GTC Perú <svg class="icon " aria-hidden="true"><use href="#out"/></svg></a>
+<small>El sistema requiere una cuenta.</small>
+</div>
+<div class="gallery">
+<a class="screen" href="assets/cliente.jpg" aria-label="Ampliar captura de GTC Perú">
+<img width="1440" height="900" loading="lazy" src="assets/cliente.jpg" alt="Ficha del cliente de GTC Perú">
+<span class="round"><svg class="icon " aria-hidden="true"><use href="#expand"/></svg></span>
+</a>
+<div class="caption">
+<strong aria-live="polite">Ficha del cliente</strong>
+<div class="controls"><button class="round prev" aria-label="Captura anterior de GTC Perú"><svg class="icon left" aria-hidden="true"><use href="#arrow"/></svg></button><button class="round next" aria-label="Siguiente captura de GTC Perú"><svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></button></div>
+</div>
+<p class="explain">La ficha se abre sobre el listado para consultar el historial y volver a la misma selección al cerrar.</p>
+<small>Capturas de la aplicación con datos de ejemplo.</small>
+<ul hidden><li data-image="gtc" data-title="Directorio comercial">Combiné la búsqueda por empresa, RUC o contacto con filtros por estado y ejecutivo.</li><li data-image="cliente" data-title="Ficha del cliente">La ficha se abre sobre el listado para consultar el historial y volver a la misma selección al cerrar.</li><li data-image="editar" data-title="Edición de cuenta">Agrupé los datos de la empresa, la clasificación comercial y los contactos en bloques que se pueden revisar por separado.</li></ul>
+</div>
+</article>
+<article id="laboratorio">
+<div class="project-text">
+<h3>Laboratorio Negamax</h3>
+<p class="lead">La web pública de Negamax reúne el catálogo veterinario, la información del laboratorio y su red de distribuidores en Perú.</p>
+<dl>
+<dt>El problema</dt><dd>Algunos visitantes llegan con el nombre de un producto. Otros solo saben que buscan opciones para ganadería, avicultura o animales de compañía.</dd>
+<dt>La solución</dt><dd>Coloqué el buscador en la portada y organicé el catálogo por líneas de negocio. Desde el menú también se puede consultar qué distribuidores atienden cada zona.</dd>
+<dt>Mi rol</dt><dd>Diseñé y desarrollé el sitio, desde la navegación y los filtros del catálogo hasta las páginas que presentan el trabajo del laboratorio.</dd>
+<dt>Tecnologías</dt><dd>React, React Router, Framer Motion y Firebase.</dd>
+</dl>
+<a class="external" target="_blank" rel="noopener noreferrer" href="https://laboratorionegamax.com/">Visitar la web <svg class="icon " aria-hidden="true"><use href="#out"/></svg></a>
+
+</div>
+<div class="gallery">
+<a class="screen" href="assets/catalogo-negamax.jpg" aria-label="Ampliar captura de Laboratorio Negamax">
+<img width="1440" height="900" loading="lazy" src="assets/catalogo-negamax.jpg" alt="Catálogo por línea de negocio de Laboratorio Negamax">
+<span class="round"><svg class="icon " aria-hidden="true"><use href="#expand"/></svg></span>
+</a>
+<div class="caption">
+<strong aria-live="polite">Catálogo por línea de negocio</strong>
+<div class="controls"><button class="round prev" aria-label="Captura anterior de Laboratorio Negamax"><svg class="icon left" aria-hidden="true"><use href="#arrow"/></svg></button><button class="round next" aria-label="Siguiente captura de Laboratorio Negamax"><svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></button></div>
+</div>
+<p class="explain">Al elegir Ganadería, el catálogo muestra sus productos y mantiene visibles los filtros para cambiar de línea.</p>
+<ul hidden>
+<li data-image="laboratorio" data-title="Portada y buscador">El buscador permite empezar por el nombre de un producto sin abrir primero el catálogo.</li>
+<li data-image="catalogo-negamax" data-title="Catálogo por línea de negocio">Al elegir Ganadería, el catálogo muestra sus productos y mantiene visibles los filtros para cambiar de línea.</li>
+<li data-image="biolab" data-title="Negamax BioLab">La página del laboratorio presenta las áreas de desarrollo farmacológico, control de calidad y tecnología.</li>
+</ul>
+</div>
+</article>
+</section>
+<section class="block split" id="ejemplo">
+<div><h2>¿Cuántas cajas salen?</h2><p class="lead">En NEGAMAX, el almacén trabaja con unidades y despacha por cajas. Prueba el cálculo con las cantidades de un pedido.</p></div>
+<div class="demo">
+<div class="fields"><label>Unidades disponibles<input type="number" inputmode="numeric" id="stock" value="476" min="0" max="999999" step="1" required></label>
+<label>Unidades por caja<input type="number" inputmode="numeric" id="size" value="12" min="1" max="999999" step="1" required></label></div>
+<output for="stock size" aria-live="polite">39 cajas completas y 8 unidades sueltas.</output>
+<button class="reset">Restablecer ejemplo</button></div>
+</section>
+<section class="block split" id="servicios">
+<h2>Servicios</h2>
+<div class="services">
+<details open><summary>Sitios web y tiendas online<span class="plus"></span></summary><p>Diseño el recorrido desde la primera visita hasta el pedido. Desarrollo el catálogo, la ficha de producto y el carrito, junto con las herramientas para actualizar la tienda.</p><a href="#rimaq" class="external">Ver la tienda de Rimaq <svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></a></details>
+<details ><summary>ERP para almacén y producción<span class="plus"></span></summary><p>Reviso cómo recibes, transformas y despachas los productos. A partir de ese recorrido, desarrollo el control de lotes, las alertas y los reportes de inventario.</p><a href="#negamax" class="external">Ver el ERP de NEGAMAX <svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></a></details>
+<details ><summary>CRM para equipos comerciales<span class="plus"></span></summary><p>Conecto los datos de tus clientes con el seguimiento de cada cuenta y la preparación de cotizaciones. También puedo integrar tus archivos de Excel.</p><a href="#gtc" class="external">Ver el CRM de GTC Perú <svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></a></details>
+<details ><summary>Diseño UI/UX y frontend<span class="plus"></span></summary><p>Si ya tienes una aplicación, puedo revisar un flujo que cause dudas, probar otra versión con tu equipo y llevarla a componentes reutilizables de React.</p><a href="#contacto" class="external">Hablar de mi aplicación <svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></a></details>
+</div></section>
+<section class="block split" id="sobre-mi">
+<h2>Sobre mí</h2>
+<div><p class="lead">Soy Alessandro Harim Bringas Garcia. En estos cuatro proyectos me encargué del diseño UI/UX y del desarrollo completo.</p>
+<p>Me gusta empezar por una tarea que alguien repite todos los días. Si para cotizar un pedido tengo que abrir tres ventanas y copiar un RUC, ya sé por dónde empezar.</p>
+<p>Trabajo directamente con empresas y también puedo sumarme a un equipo de producto como ingeniero de software.</p></div>
+</section>
+<section class="block split" id="proceso">
+<h2>Cómo trabajo</h2>
+<dl>
+<dt>Definimos la primera entrega</dt><dd>Me muestras cómo haces el trabajo hoy. Juntos elegimos qué debe resolver la primera versión y cómo sabremos si funciona.</dd>
+<dt>Te enseño un recorrido funcional</dt><dd>Uso IA para explorar opciones y acelerar tareas repetitivas. Reviso el código y preparo una versión que puedas probar con un caso real.</dd>
+<dt>Probamos antes de publicar</dt><dd>Compruebo permisos, formularios y situaciones como un pedido sin stock. Ajusto la interfaz con tus comentarios y preparo la entrega del código.</dd>
+</dl></section>
+<section class="block split" id="stack">
+<h2>Tecnologías</h2>
+<dl><dt>Interfaces y animación</dt><dd>JavaScript, React, Tailwind CSS y GSAP.</dd>
+<dt>Acceso, datos y publicación</dt><dd>Firebase Authentication, Firestore y Firebase Hosting.</dd>
+<dt>Gráficos y documentos</dt><dd>Recharts para visualizar datos, ExcelJS para hojas de cálculo y jsPDF para cotizaciones.</dd></dl></section>
+<section class="block split" id="contacto">
+<div><h2>Hablemos</h2><p>Cuéntame qué necesitas desarrollar o qué puesto quieres cubrir.</p>
+<div class="email"><a href="mailto:harimbringas@gmail.com">harimbringas@gmail.com</a><button class="round" id="copy" aria-label="Copiar correo" hidden><svg class="icon " aria-hidden="true"><use href="#copyIcon"/></svg></button></div>
+<small id="status" role="status"></small></div>
+<form action="mailto:harimbringas@gmail.com" method="post" enctype="text/plain">
+<fieldset><legend>Motivo de contacto</legend>
+<label><input type="radio" name="motivo" value="Proyecto a medida" checked><span>Un proyecto</span></label>
+<label><input type="radio" name="motivo" value="Oportunidad laboral"><span>Una oferta laboral</span></label></fieldset>
+<label for="mensaje">Tu mensaje</label>
+<textarea id="mensaje" name="mensaje" maxlength="1200" rows="4" required placeholder="¿Qué quieres construir y para cuándo lo necesitas?"></textarea>
+<button type="submit" class="btn">Preparar correo <svg class="icon " aria-hidden="true"><use href="#out"/></svg></button>
+<small>Revisa y envía el borrador desde tu aplicación de correo.</small>
+</form></section>
+</main>
+<footer class="wrap">© Alessandro Bringas <a href="#inicio">Volver arriba <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a></footer>
+<dialog aria-labelledby="photoTitle">
+<div class="viewer-head"><strong id="photoTitle"></strong><button class="round" id="zoom" aria-label="Ampliar imagen" aria-pressed="false"><svg class="icon " aria-hidden="true"><use href="#expand"/></svg></button><button class="round" id="close" aria-label="Cerrar galería"><svg class="icon " aria-hidden="true"><use href="#closeIcon"/></svg></button></div>
+<div class="photo"><img src="assets/tienda.jpg" alt="Colección de Rimaq"></div>
+<div class="controls"><button class="round prev" aria-label="Captura anterior"><svg class="icon left" aria-hidden="true"><use href="#arrow"/></svg></button><p aria-live="polite"></p><button class="round next" aria-label="Siguiente captura"><svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></button></div>
+</dialog>
+</body></html>

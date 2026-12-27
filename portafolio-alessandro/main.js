@@ -197,5 +197,16 @@ form.onsubmit = e => {
   location.href = 'mailto:'+email+'?subject='+subject+'&body='+body
   $('#status').textContent = 'Si no se abre tu correo, copia la dirección y escribe desde tu aplicación habitual.'
 }
-
+const whatsappBtn = $('#whatsappBtn')
+const whatsappPhone = '51994836235'
+if (whatsappBtn) {
+  whatsappBtn.onclick = () => {
+    const reason = form.elements.motivo.value
+    const customText = message.value.trim()
+    const text = customText
+      ? `Hola Alessandro, te escribo por: ${reason}.\n\n${customText}`
+      : `Hola Alessandro, vi tu portafolio y te escribo por: ${reason}.`
+    window.open(`https://wa.me/${whatsappPhone}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer')
+  }
+}
 

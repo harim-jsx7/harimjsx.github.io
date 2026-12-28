@@ -66,24 +66,63 @@ $('.featured .prev').onclick = () => selectProject(selected-1)
 $('.featured .next').onclick = () => selectProject(selected+1)
 swipe($('.stage'),step=>selectProject(selected+step))
 
-// Local example of the box calculation, independent of the ERP.
-const stock = $('#stock'), size = $('#size'), result = $('output')
-function calculate() {
-  const units = stock.valueAsNumber, pack = size.valueAsNumber
-  if (!stock.validity.valid || !size.validity.valid) {
-    result.textContent = !stock.validity.valid ? 'Usa un número entero de 0 a 999 999 para el inventario.' : 'Indica de 1 a 999 999 unidades por caja, sin decimales.'
-    return
+// El simulador trabaja solo con cantidades locales. Cada escenario conserva sus valores.
+function setupDispatch() {
+  const form = $('#ejemplo form')
+  const result = form.querySelector('output')
+  const groups = { cajas: $('#box-fields'), lotes: $('#lot-fields') }
+  const format = n => n.toLocaleString('es-PE')
+  const units = n => format(n) + (n === 1 ? ' unidad' : ' unidades')
+  function show(title, detail) {
+    const note = document.createElement('span')
+    note.textContent = detail
+    result.replaceChildren(title, note)
   }
-  const boxes = Math.floor(units/pack), loose = units % pack
-  result.textContent = boxes+(boxes===1?' caja completa':' cajas completas')+' y '+loose+(loose===1?' unidad suelta.':' unidades sueltas.')
+  function update() {
+    const mode = form.elements.modo.value
+    for (const [key, group] of Object.entries(groups)) {
+      group.hidden = key !== mode
+      for (const field of group.querySelectorAll('input')) field.disabled = group.hidden
+    }
+    const fields = [...groups[mode].querySelectorAll('input')]
+    const invalid = fields.find(field => !field.validity.valid || !/^\d+$/.test(field.value))
+    for (const field of fields) field.setAttribute('aria-invalid', String(field === invalid))
+    if (invalid) {
+      show('Revisa el valor de «' + invalid.labels[0].textContent.trim() + '».',
+        'Usa un número entero entre ' + invalid.min + ' y 999 999.')
+      return
+    }
+    const [a, b, request] = fields.map(field => field.valueAsNumber)
+    if (mode === 'cajas') {
+      const boxes = Math.floor(a / b), loose = a % b, delta = a - request * b
+      const title = format(boxes) + (boxes === 1 ? ' caja completa' : ' cajas completas') +
+        ' y ' + units(loose) + (loose === 1 ? ' suelta.' : ' sueltas.')
+      const detail = delta < 0
+        ? 'El pedido requiere ' + units(request * b) + '. ' + (delta === -1 ? 'Falta ' : 'Faltan ') + units(-delta) + '.'
+        : 'Puedes cubrir el pedido. Saldo tras el despacho: ' + units(delta) + '.'
+      show(title, detail)
+      return
+    }
+    const largest = Math.max(a, b), gap = request - largest
+    const total = 'Stock total: ' + units(a + b) + '. '
+    if (gap > 0) {
+      show('Ningún lote cubre el pedido.', total + 'Al lote con más stock le ' + (gap === 1 ? 'falta ' : 'faltan ') + units(gap) +
+        (a + b >= request ? '. Confirma si el cliente acepta combinar lotes.' : '. Ni sumando los dos lotes alcanza el stock.'))
+    } else if (Math.min(a,b) >= request) {
+      show('Cualquiera de los dos lotes alcanza.', total + 'Comprueba qué lote conviene usar según su fecha de vencimiento.')
+    } else {
+      show('El lote ' + (a > b ? 'anterior' : 'actual') + ' cubre el pedido.', total + 'Saldo de ese lote tras el despacho: ' + units(-gap) + '.')
+    }
+  }
+  form.addEventListener('submit', event => event.preventDefault())
+  form.addEventListener('input', update)
+  form.querySelector('.reset').onclick = () => {
+    for (const field of groups[form.elements.modo.value].querySelectorAll('input')) field.value = field.defaultValue
+    update()
+  }
+  update()
 }
-stock.oninput = size.oninput = calculate
-$('.reset').onclick = () => {
-  stock.value = stock.defaultValue
-  size.value = size.defaultValue
-  calculate()
-}
-calculate()
+setupDispatch()
 
 // One gallery dialog shared by the three projects.
 const dialog = $('dialog'), photo = $('.photo'), zoom = $('#zoom')
@@ -179,7 +218,7 @@ copy.onclick = async () => {
     $('#status').textContent = 'Selecciona la dirección para copiarla.'
   }
 }
-const form = $('form')
+const form = $('#contacto form')
 const projectPrompt = message.placeholder
 form.onchange = () => {
   message.placeholder = form.elements.motivo[0].checked ? projectPrompt : 'Cuéntame sobre el puesto, el equipo y la modalidad de trabajo.'

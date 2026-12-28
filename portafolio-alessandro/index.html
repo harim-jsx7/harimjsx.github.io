@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#101110">
 <link rel="icon" href="assets/ab.svg">
 <link rel="stylesheet" href="assets/font.css">
-<link rel="stylesheet" href="styles.css">
-<script src="main.js" defer></script>
+<link rel="stylesheet" href="styles.css?v=lotes1">
+<script src="main.js?v=lotes1" defer></script>
 </head>
 <body id="inicio">
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
@@ -23,7 +23,7 @@
 <header class="wrap">
 <a class="logo" href="#inicio" aria-label="Alessandro Bringas, inicio"><img src="assets/ab.svg" alt="" width="94" height="52"></a>
 <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menú de navegación"><svg viewBox="0 0 24 24" class="icon"><path d="M2 8h20M2 16h20"/></svg></button>
-<nav id="nav" aria-label="Principal"><a href="#proyectos">Proyectos</a><a href="#servicios">Servicios</a><a href="#sobre-mi">Sobre mí</a></nav>
+<nav id="nav" aria-label="Principal"><a href="#proyectos">Proyectos</a><a href="#ejemplo">Simulador</a><a href="#servicios">Servicios</a><a href="#sobre-mi">Sobre mí</a></nav>
 <a class="btn" href="#contacto">Hablemos <svg class="icon " aria-hidden="true"><use href="#out"/></svg></a>
 </header>
 <main id="contenido" class="wrap">
@@ -163,13 +163,32 @@
 </div>
 </article>
 </section>
-<section class="block split" id="ejemplo">
-<div><h2>¿Cuántas cajas salen?</h2><p class="lead">En NEGAMAX, el almacén trabaja con unidades y despacha por cajas. Prueba el cálculo con las cantidades de un pedido.</p></div>
-<div class="demo">
-<div class="fields"><label>Unidades disponibles<input type="number" inputmode="numeric" id="stock" value="476" min="0" max="999999" step="1" required></label>
-<label>Unidades por caja<input type="number" inputmode="numeric" id="size" value="12" min="1" max="999999" step="1" required></label></div>
-<output for="stock size" aria-live="polite">39 cajas completas y 8 unidades sueltas.</output>
-<button class="reset">Restablecer ejemplo</button></div>
+<section class="block split" id="ejemplo" aria-labelledby="sim-title">
+  <div>
+    <h2 id="sim-title">¿Alcanza el inventario?</h2>
+    <p class="lead">Antes de confirmar un pedido, comprueba cuántas cajas puedes armar o si un solo lote cubre la entrega.</p>
+    <small>Simulación con datos de ejemplo. Las cantidades se calculan en tu dispositivo y no modifican el inventario de NEGAMAX.</small>
+  </div>
+  <form class="demo" aria-label="Simulador de despacho" novalidate>
+    <fieldset>
+      <legend>¿Qué necesitas comprobar?</legend>
+      <label><input type="radio" name="modo" value="cajas" checked><span>Cajas completas</span></label>
+      <label><input type="radio" name="modo" value="lotes"><span>Un solo lote</span></label>
+    </fieldset>
+    <div class="fields" id="box-fields">
+      <label>Unidades disponibles<input type="number" inputmode="numeric" id="stock" value="476" min="0" max="999999" step="1" required></label>
+      <label>Unidades por caja<input type="number" inputmode="numeric" id="size" value="12" min="1" max="999999" step="1" required></label>
+      <label>Cajas solicitadas<input type="number" inputmode="numeric" id="box-count" value="40" min="1" max="999999" step="1" required></label>
+    </div>
+    <div class="fields" id="lot-fields" hidden>
+      <label>Lote anterior (unidades)<input type="number" inputmode="numeric" id="lot-prev" value="2" min="0" max="999999" step="1" required></label>
+      <label>Lote actual (unidades)<input type="number" inputmode="numeric" id="lot-now" value="474" min="0" max="999999" step="1" required></label>
+      <label>Unidades solicitadas<input type="number" inputmode="numeric" id="lot-count" value="475" min="1" max="999999" step="1" required></label>
+    </div>
+    <output for="stock size box-count lot-prev lot-now lot-count" aria-live="polite" aria-atomic="true"></output>
+    <button class="reset" type="button">Restablecer ejemplo</button>
+    <small>Usa saldos disponibles después de reservas. Antes de despachar, verifica los vencimientos y las condiciones del cliente.</small>
+  </form>
 </section>
 <section class="block split" id="servicios">
 <h2>Servicios</h2>

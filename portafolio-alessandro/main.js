@@ -111,7 +111,7 @@ function setupDispatch() {
     } else if (Math.min(a,b) >= request) {
       show('Cualquiera de los dos lotes alcanza.', total + 'Comprueba qué lote conviene usar según su fecha de vencimiento.')
     } else {
-      show('El lote ' + (a > b ? 'anterior' : 'actual') + ' cubre el pedido.', total + 'Saldo de ese lote tras el despacho: ' + units(-gap) + '.')
+      show('El lote ' + (a > b ? 'anterior' : 'actual') + ' cubre el pedido.', total + 'Saldo de ese lote tras el despacho: ' + units(largest - request) + '.')
     }
   }
   form.addEventListener('submit', event => event.preventDefault())
